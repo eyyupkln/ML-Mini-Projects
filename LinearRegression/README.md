@@ -1,43 +1,57 @@
-# 📈 Lineer Regresyon ile Tahmin Modeli (Linear Regression)
+# Linear Regression: Advertising Spend and Sales
 
-## 🎯 Projenin Amacı
-Bu mini proje, bağımsız değişkenler (özellikler) ile sürekli bir bağımlı değişken (hedef) arasındaki doğrusal ilişkiyi modellemek amacıyla geliştirilmiştir. Amaç, veri setindeki örüntüleri öğrenerek gelecekteki veriler için sayısal tahminler (örneğin: fiyat, maliyet, maaş) üretebilen bir makine öğrenmesi modeli kurmaktır.
+**English** · [Türkçe](#türkçe)
 
-## 🛠️ Kullanılan Teknolojiler ve Kütüphaneler
-* **Dil:** Python
-* **Veri İşleme:** Pandas, NumPy
-* **Görselleştirme:** Matplotlib, Seaborn
-* **Makine Öğrenmesi:** Scikit-Learn (LinearRegression, train_test_split, StandardScaler)
+Linear regression on synthetic advertising data. The formula that generates the data is known, so the learned
+coefficients can be compared with the true effects.
 
-## 🚀 Proje Adımları
-1. **Keşifçi Veri Analizi (EDA):** Veri seti incelenmiş, eksik değerler kontrol edilmiş ve değişkenler arasındaki korelasyonlar görselleştirilmiştir.
-2. **Veri Ön İşleme:** Modelin algoritmik başarısını artırmak için veriler eğitim (train) ve test (test) setlerine ayrılmış, gerekli ölçeklendirme (Scaling) işlemleri yapılmıştır.
-3. **Model Kurulumu:** Scikit-Learn kütüphanesi kullanılarak Çoklu Doğrusal Regresyon (Multiple Linear Regression) modeli eğitilmiştir.
-4. **Değerlendirme:** Modelin tahmin başarısı **R-Squared (R²)**, **Mean Absolute Error (MAE)** ve **Mean Squared Error (MSE)** metrikleri kullanılarak ölçülmüştür.
+**Dataset:** 100 synthetic records, sales = 0.5 × TV + 1.2 × radio + 0.1 × newspaper + noise.
 
-## 📊 Sonuçlar
-Kurulan Lineer Regresyon modeli, test verileri üzerinde çalıştırılmış ve elde edilen hata metrikleri, değişkenler arasındaki doğrusal ilişkinin anlamlı bir seviyede modellendiğini göstermiştir.
+### Method
 
+1. The data is split 80/20 and the features are standardised.
+2. A `LinearRegression` model is trained.
+3. The model is evaluated with R², MAE and RMSE, and the residuals are plotted.
+4. The sales of a new campaign are predicted as an example.
 
-[EN]
+### Results
 
+| Metric | Test set |
+|---|---|
+| R² | 0.916 |
+| MAE | 4.85 |
+| RMSE | 5.53 |
 
-# 📈 Predictive Modeling with Linear Regression
+### Discussion
 
-## 🎯 Objective
-This mini-project was developed to model the linear relationship between independent variables (features) and a continuous dependent variable (target). The primary goal is to build a machine learning model capable of learning patterns from the dataset to generate numerical predictions (e.g., cost, price, salary) for unseen data.
+The learned coefficients are consistent with the generating formula. On standardised features they are 23.3 (TV), 11.7
+(radio) and 0.6 (newspaper), compared with true effects of 25, 12 and 0.5 per standard deviation.
 
-## 🛠️ Technologies & Libraries Used
-* **Language:** Python
-* **Data Manipulation:** Pandas, NumPy
-* **Data Visualization:** Matplotlib, Seaborn
-* **Machine Learning:** Scikit-Learn (LinearRegression, train_test_split, StandardScaler)
+---
 
-## 🚀 Workflow & Steps
-1. **Exploratory Data Analysis (EDA):** The dataset was analyzed to understand data distributions, handle missing values, and visualize correlations between variables.
-2. **Data Preprocessing:** The dataset was split into training and testing sets. Feature scaling was applied where necessary to improve algorithm efficiency.
-3. **Model Training:** A Multiple Linear Regression model was built and trained using the Scikit-Learn library.
-4. **Model Evaluation:** The performance of the predictive model was evaluated using industry-standard metrics such as **R-Squared (R²)**, **Mean Absolute Error (MAE)**, and **Mean Squared Error (MSE)**.
+## Türkçe
 
-## 📊 Results & Conclusion
-The trained Linear Regression model was tested on unseen data. The evaluation metrics demonstrate a statistically significant linear relationship between the features and the target variable, making the model reliable for basic predictive tasks.
+Sentetik reklam verisi üzerinde doğrusal regresyon. Veriyi üreten formül bilindiği için öğrenilen katsayılar gerçek
+etkilerle karşılaştırılabilir.
+
+**Veri seti:** 100 sentetik kayıt, satış = 0,5 × TV + 1,2 × radyo + 0,1 × gazete + gürültü.
+
+### Yöntem
+
+1. Veri 80/20 oranında ayrılır ve özellikler standartlaştırılır.
+2. `LinearRegression` modeli eğitilir.
+3. Model R², MAE ve RMSE ile değerlendirilir, artıkların (residual) dağılımı çizilir.
+4. Örnek olarak yeni bir kampanyanın satışı tahmin edilir.
+
+### Sonuçlar
+
+| Metrik | Test seti |
+|---|---|
+| R² | 0,916 |
+| MAE | 4,85 |
+| RMSE | 5,53 |
+
+### Değerlendirme
+
+Öğrenilen katsayılar, veriyi üreten formülle uyumludur. Standartlaştırılmış özelliklerde katsayılar 23,3 (TV), 11,7
+(radyo) ve 0,6 (gazete), bir standart sapmalık gerçek etkiler ise 25, 12 ve 0,5'tir.

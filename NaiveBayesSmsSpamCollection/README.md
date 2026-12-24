@@ -1,41 +1,57 @@
-# 📩 SMS Spam Sınıflandırma Modeli (Naive Bayes & NLP)
+# SMS Spam Detection with Naive Bayes
 
-## 🎯 Projenin Amacı
-Bu proje, makine öğrenmesi ve Doğal Dil İşleme (NLP) temellerini kullanarak gerçek dünyadan alınmış 5.500'den fazla SMS mesajının **Spam (İstenmeyen)** veya **Ham (Normal)** olup olmadığını sınıflandırmayı amaçlamaktadır. Proje, metin verilerinin makine öğrenmesi algoritmaları için nasıl sayısal formatlara dönüştürüleceğini (Bag of Words yaklaşımı) göstermektedir.
+**English** · [Türkçe](#türkçe)
 
-## 🛠️ Kullanılan Teknolojiler ve Modeller
-* **Veri İşleme:** Pandas, NumPy
-* **Doğal Dil İşleme (NLP):** `CountVectorizer` (Metinleri kelime frekanslarına dönüştürme) and TfidfVectorizer(istediğinde kullanılabilir.)
-* **Makine Öğrenmesi Modeli:** `MultinomialNB` (Çok Terimli Naive Bayes)
-* **İş Akışı (Workflow):** `Pipeline` (Veri sızıntısını önlemek ve kod düzenini sağlamak için)
+Classification of text messages as spam or ham (legitimate) based on word counts.
 
-## 🚀 Proje Adımları
-1. **Veri Hazırlığı:** 'SMS Spam Collection' veri seti projeye dahil edilmiş ve metin etiketleri (ham/spam), modelin anlayabilmesi için sayısal (0/1) değerlere çevrilmiştir.
-2. **Özellik Çıkarımı (Feature Extraction):** Scikit-Learn kütüphanesindeki `CountVectorizer` aracı kullanılarak, metin mesajları içindeki kelimeler sayılmış ve "Kelime Çantası (Bag of Words)" matrisleri oluşturulmuştur.
-3. **Model Eğitimi:** Kelime sayımları ve frekansları üzerinde en iyi çalışan algoritmalardan biri olan Naive Bayes (`MultinomialNB`) algoritması kullanılarak model eğitilmiştir.
-4. **Değerlendirme:** Test seti üzerindeki başarı oranı `Accuracy Score` ile ölçülmüş; modelin doğru bildikleri ve yaptığı yanlış alarmlar (False Positives) detaylı bir `Confusion Matrix` (Hata Matrisi) ile analiz edilmiştir.
+**Dataset:** [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), 5,572 messages, 13% spam.
+Downloaded at run time.
 
-## 📊 Öne Çıkan Öğrenimler
-Bu çalışma, yapılandırılmamış (unstructured) metin verilerinin temiz, okunabilir bir Pipeline mimarisiyle nasıl sınıflandırılabileceğini gösteren harika bir temel (baseline) NLP projesidir.
+### Method
 
-[EN]
+1. The labels are encoded as 0 (ham) and 1 (spam).
+2. The data is split into 1,114 training and 4,458 test messages.
+3. A `Pipeline` combines `CountVectorizer` (English stop words removed) with `MultinomialNB`.
+4. `TfidfVectorizer` is evaluated as an alternative to `CountVectorizer`.
 
-# 📩 SMS Spam Classification (Naive Bayes & Basic NLP)
+### Results
 
-## 🎯 Objective
-The goal of this project is to apply foundational Natural Language Processing (NLP) techniques and machine learning to classify over 5,500 real-world SMS messages as either **Spam** or **Ham (Normal)**. This project serves as a practical demonstration of converting raw text data into a machine-readable numerical format using the "Bag of Words" approach.
+| Features | Accuracy | Precision (spam) | Recall (spam) |
+|---|---|---|---|
+| `CountVectorizer` | **0.976** | 0.95 | **0.87** |
+| `TfidfVectorizer` | 0.942 | **1.00** | 0.57 |
 
-## 🛠️ Tech Stack & Libraries
-* **Data Manipulation:** Pandas, NumPy
-* **NLP Technique:** `CountVectorizer` (Bag of Words / Tokenization) and TfidfVectorizer(it can be use)
-* **Machine Learning Model:** `MultinomialNB` (Multinomial Naive Bayes)
-* **Architecture:** `Pipeline` (For clean code and sequential data transformation)
+### Discussion
 
-## 🚀 Workflow & Implementation
-1. **Dataset Integration:** Imported the 'SMS Spam Collection' dataset and mapped the categorical labels (ham/spam) to binary numerical values (0/1).
-2. **Text Vectorization:** Handled the unstructured text data by utilizing `CountVectorizer` to tokenize the messages and build a frequency matrix of words.
-3. **Model Training:** Built a classification model using `MultinomialNB`, which is highly effective for discrete feature counts like word frequencies.
-4. **Model Evaluation:** The baseline model was evaluated on an unseen test set. Performance metrics including Accuracy, Confusion Matrix, and a Classification Report were generated to analyze the model's precision in detecting spam.
+- Word counts give the better overall result, even with only 1,114 training messages.
+- TF-IDF produces no false positives but misses 43% of the spam messages. The choice between the two depends on the
+  relative cost of each error.
 
-## 📊 Key Takeaways
-This project successfully establishes a solid **Baseline Model** for text classification tasks, highlighting the efficiency of the Naive Bayes algorithm when paired with a clean Scikit-Learn Pipeline architecture.
+---
+
+## Türkçe
+
+SMS mesajlarının kelime sayımlarına göre spam ve ham (normal) olarak sınıflandırılması.
+
+**Veri seti:** [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), 5.572 mesaj, %13 spam.
+Çalışma sırasında indirilir.
+
+### Yöntem
+
+1. Etiketler 0 (ham) ve 1 (spam) olarak kodlanır.
+2. Veri 1.114 eğitim ve 4.458 test mesajına ayrılır.
+3. `Pipeline`, `CountVectorizer` (İngilizce stop word'ler çıkarılmış) ile `MultinomialNB` modelini birleştirir.
+4. `CountVectorizer` yerine alternatif olarak `TfidfVectorizer` değerlendirilir.
+
+### Sonuçlar
+
+| Özellikler | Doğruluk | Precision (spam) | Recall (spam) |
+|---|---|---|---|
+| `CountVectorizer` | **0,976** | 0,95 | **0,87** |
+| `TfidfVectorizer` | 0,942 | **1,00** | 0,57 |
+
+### Değerlendirme
+
+- Yalnızca 1.114 eğitim mesajıyla bile genel olarak daha iyi sonucu kelime sayımı verir.
+- TF-IDF hiçbir normal mesajı spam olarak işaretlemez, ancak spam mesajların %43'ünü kaçırır. İki yöntem arasındaki
+  seçim, hangi hatanın daha maliyetli olduğuna bağlıdır.
